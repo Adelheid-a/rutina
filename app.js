@@ -320,6 +320,9 @@ function renderExercise(d, i) {
     </dl>
     <p class="cue">${it.cue || ex.cue}</p>
     ${it.drop ? `<p class="cue-note">${wk >= 3 && !state.deload ? '<b>Drop set en la última serie.</b> ' : 'Desde la semana 3: drop set en la última serie. '}Al terminarla baja el peso un 25–30 % y sigue sin descansar.</p>` : ''}
+    ${state.deload || (it.drop && wk >= 3) ? '' : ex.noFail
+      ? '<p class="cue-note"><b>Última serie: deja 1 repetición en reserva.</b> Con barra libre y sin alguien que te ayude, no llegues al fallo.</p>'
+      : '<p class="cue-note"><b>Última serie: hasta que ya no puedas.</b> Si el rango se te queda corto, sigue; la próxima vez sube el peso.</p>'}
     ${state.deload ? '<p class="cue-note">Semana de descarga: la mitad de las series, con el mismo peso.</p>' : ''}
     ${techBlock(ex)}`;
 

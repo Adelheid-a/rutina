@@ -19,7 +19,7 @@ const BREATH = 'Suelta el aire en el esfuerzo y toma aire al regresar.';
 const EXERCISES = {
   // ---- pecho
   press_inclinado_barra: {
-    kind: 'c', g: ['pecho'],
+    kind: 'c', g: ['pecho'], noFail: true,
     name: 'Press inclinado con barra', alt: 'banco a 30°, o en multipower', muscle: 'Pecho superior',
     cue: 'Baja la barra a la parte alta del pecho, con control.',
     how: {
@@ -1130,10 +1130,10 @@ const DAYS = [
   {
     title: 'Pecho + espalda', focus: 'Pesado · pecho superior · dorsal',
     items: [
-      { ex: 'press_inclinado_barra', sets: 4, reps: [6, 8], rest: '2–3 min', restSec: 150 },
-      { ex: 'remo_ancho', sets: 4, reps: [8, 12], rest: '2 min', restSec: 120, isNew: true },
+      { ex: 'press_inclinado_barra', sets: 3, reps: [6, 8], rest: '2–3 min', restSec: 150 },
+      { ex: 'remo_ancho', sets: 3, reps: [8, 12], rest: '2 min', restSec: 120, isNew: true },
       { ex: 'press_plano', sets: 3, reps: [8, 10], rest: '2 min', restSec: 120 },
-      { ex: 'jalon', sets: 4, reps: [8, 12], rest: '2 min', restSec: 120 },
+      { ex: 'jalon', sets: 3, reps: [8, 12], rest: '2 min', restSec: 120 },
       { ex: 'cruce_alto', sets: 3, reps: [12, 15], rest: '60–90 s', restSec: 75, isNew: true },
       { ex: 'pullover_polea', sets: 2, reps: [12, 15], rest: '60–90 s', restSec: 75 },
       { ex: 'elev_laterales', sets: 3, reps: [12, 20], rest: '60 s', restSec: 60, drop: true },
@@ -1143,8 +1143,8 @@ const DAYS = [
   {
     title: 'Hombros + brazos', focus: 'Deltoides · bíceps · tríceps',
     items: [
-      { ex: 'press_hombro', sets: 4, reps: [6, 10], rest: '2–3 min', restSec: 150 },
-      { ex: 'lat_polea', sets: 4, reps: [12, 15], perSide: true, rest: '60 s', restSec: 60, drop: true },
+      { ex: 'press_hombro', sets: 3, reps: [6, 10], rest: '2–3 min', restSec: 150 },
+      { ex: 'lat_polea', sets: 3, reps: [12, 15], perSide: true, rest: '60 s', restSec: 60, drop: true },
       { ex: 'pajaro_polea', sets: 3, reps: [15, 20], perSide: true, rest: '60 s', restSec: 60 },
       { ex: 'curl_z', sets: 3, reps: [8, 12], rest: '90 s', restSec: 90, drop: true, isNew: true, cue: 'El peso que anotas es solo de los discos, sin la barra.' },
       { ex: 'ext_triceps', sets: 3, reps: [10, 15], rest: '60–90 s', restSec: 75 },
@@ -1157,9 +1157,9 @@ const DAYS = [
   {
     title: 'Pierna + abdomen', focus: 'Pierna sin crecer de más · glúteo · core',
     items: [
-      { ex: 'prensa', sets: 4, reps: [8, 12], rest: '2 min', restSec: 120 },
+      { ex: 'prensa', sets: 3, reps: [8, 12], rest: '2 min', restSec: 120 },
       { ex: 'hip_thrust', sets: 3, reps: [10, 12], rest: '90 s', restSec: 90, isNew: true },
-      { ex: 'curl_femoral', sets: 4, reps: [10, 15], rest: '90 s', restSec: 90 },
+      { ex: 'curl_femoral', sets: 3, reps: [10, 15], rest: '90 s', restSec: 90 },
       { ex: 'talones', sets: 2, reps: [12, 20], rest: '60 s', restSec: 60 },
       { ex: 'crunch_polea', sets: 3, reps: [8, 12], rest: '60 s', restSec: 60 },
       { ex: 'elev_piernas', sets: 3, reps: [10, 15], rest: '60 s', restSec: 60 },
@@ -1170,8 +1170,8 @@ const DAYS = [
   {
     title: 'Pecho + espalda', focus: 'Volumen · pecho · espalda en V',
     items: [
-      { ex: 'press_inclinado', sets: 4, reps: [8, 12], rest: '2 min', restSec: 120, cue: 'Usa un peso controlable, sin rebotes.' },
-      { ex: 'jalon_cerrado', sets: 4, reps: [8, 12], rest: '2 min', restSec: 120 },
+      { ex: 'press_inclinado', sets: 3, reps: [8, 12], rest: '2 min', restSec: 120, cue: 'Usa un peso controlable, sin rebotes.' },
+      { ex: 'jalon_cerrado', sets: 3, reps: [8, 12], rest: '2 min', restSec: 120 },
       { ex: 'remo_sentado', sets: 3, reps: [10, 12], rest: '90 s', restSec: 90 },
       { ex: 'apertura_inclinada', sets: 3, reps: [10, 15], rest: '60–90 s', restSec: 75, isNew: true },
       { ex: 'remo_polea_una', sets: 3, reps: [10, 12], perSide: true, rest: '90 s', restSec: 90 },
@@ -1183,7 +1183,7 @@ const DAYS = [
   {
     title: 'Brazos + hombro', focus: 'Bíceps · tríceps · deltoide lateral · abdomen',
     items: [
-      { ex: 'elev_laterales', sets: 4, reps: [12, 20], rest: '60 s', restSec: 60, drop: true, cue: 'Controla la bajada y evita balancearte.' },
+      { ex: 'elev_laterales', sets: 3, reps: [12, 20], rest: '60 s', restSec: 60, drop: true, cue: 'Controla la bajada y evita balancearte.' },
       { ex: 'curl_predicador', sets: 3, reps: [8, 12], rest: '90 s', restSec: 90, isNew: true },
       { ex: 'ext_triceps', sets: 3, reps: [10, 15], rest: '60–90 s', restSec: 75 },
       { ex: 'curl_polea', sets: 3, reps: [10, 15], rest: 'Sin descanso', restSec: 0, pair: true, drop: true },
@@ -1205,9 +1205,9 @@ const VOLUME_RANGE = [10, 20];
 
 const RULES = {
   warmup: '5 min de cardio suave y 1–2 series ligeras del primer ejercicio. No cuentan como series efectivas.',
-  execution: 'Ejercicios pesados: 1–2 repeticiones en reserva. Aislados: la última serie casi al fallo. Detén cualquier movimiento que cause dolor agudo.',
+  execution: 'Pocas series, pero duras. Las primeras con 1–2 repeticiones en reserva; la última hasta que ya no puedas sacar otra con buena técnica (con barra libre, deja 1 en reserva). Detén cualquier movimiento que cause dolor agudo.',
   firstWeeks: 'Prioriza la técnica y deja 2–3 repeticiones posibles al final de cada serie.',
-  progression: 'Doble progresión: suma repeticiones con el mismo peso. Cuando completes el máximo del rango en todas las series con técnica limpia, sube el peso (unos 2.5 kg en los pesados, el siguiente disco en los aislados) y vuelve al rango bajo.',
+  progression: 'Doble progresión: el rango es el mínimo, no un tope; si te salen más repeticiones, hazlas. Cuando completes el máximo del rango en todas las series con técnica limpia, sube el peso (unos 2.5 kg en los pesados, el siguiente disco en los aislados) y vuelve al rango bajo.',
   drop: 'Desde la semana 3, en la última serie de laterales y curls: al terminar baja el peso un 25–30 % y sigue sin descansar hasta casi el fallo.',
   superset: 'Haz una serie de cada ejercicio seguidas, sin descanso entre ellas, y descansa al terminar las dos.',
   stall: 'Si un ejercicio no mejora peso ni repeticiones en 2–3 semanas, revisa sueño y comida antes de cambiarlo. Si se estancan varios a la vez, quita 1 serie a cada aislado.',
