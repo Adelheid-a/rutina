@@ -161,7 +161,7 @@ function weekDate(i) {
 function daysStrip(active) {
   const t = todayIdx();
   return `<nav class="days" aria-label="Día de la semana">${DAY_SHORT.map((l, i) =>
-    `<button type="button" class="day${i === t ? ' is-today' : ''}${i >= 5 ? ' is-rest' : ''}" data-day="${i}" aria-current="${i === active}" aria-label="${DAY_NAMES[i]}${i === t ? ', hoy' : ''}">
+    `<button type="button" class="day${i === t ? ' is-today' : ''}${i >= DAYS.length ? ' is-rest' : ''}" data-day="${i}" aria-current="${i === active}" aria-label="${DAY_NAMES[i]}${i === t ? ', hoy' : ''}">
       <span class="day__l">${l}</span><span class="day__n">${weekDate(i).getDate()}</span></button>`
   ).join('')}</nav>`;
 }
@@ -194,7 +194,7 @@ function renderToday(d) {
   selDay = d;
   const date = weekDate(d).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }).replace(/\./g, '');
   let html = daysStrip(d);
-  if (d >= 5) {
+  if (d >= DAYS.length) {
     html += `<header class="head"><p class="head__date">${DAY_NAMES[d]} ${date}</p><h1>Descanso</h1><p class="focus">Paseo o movilidad</p></header>
       <div class="rest-day">
         ${weekDots()}
@@ -256,14 +256,14 @@ const fitThumbs = () => fitFigures(screen);
 // fin de semana: un punto por día de entrenamiento de esta semana, lleno si entrenaste
 function weekDots() {
   let trained = 0, dots = '';
-  for (let k = 0; k < 5; k++) {
+  for (let k = 0; k < DAYS.length; k++) {
     const key = dateKey(weekDate(k));
     const day = state.log[key] || {};
     const did = Object.keys(day).some((ex) => Array.isArray(day[ex]) && day[ex].some((st) => st && st.done));
     if (did) trained++;
     dots += `<span class="wd${did ? ' is-done' : ''}"><i></i>${DAY_SHORT[k]}</span>`;
   }
-  return `<div class="weekdots" role="img" aria-label="Entrenaste ${trained} de 5 días esta semana">${dots}</div><p class="weekdots__sum"><b>${trained} de 5</b> días entrenados esta semana</p>`;
+  return `<div class="weekdots" style="--n:${DAYS.length}" role="img" aria-label="Entrenaste ${trained} de ${DAYS.length} días esta semana">${dots}</div><p class="weekdots__sum"><b>${trained} de ${DAYS.length}</b> días entrenados esta semana</p>`;
 }
 
 function checkRow(key, thumb, name, rx, i) {
@@ -420,14 +420,14 @@ function renderPlan() {
   const t = todayIdx();
   const wk = weekNum();
   let html = `<div class="plan view">
-    <header class="head"><h1>Plan</h1><p class="focus">Prioridad torso · semana ${wk}${state.deload ? ' · descarga' : ''}</p></header>
+    <header class="head"><h1>Plan</h1><p class="focus">Batman split · semana ${wk}${state.deload ? ' · descarga' : ''}</p></header>
     <h2 class="section-h">Tu semana</h2>
     <ul class="week">${DAYS.map((day, i) => `<li class="${i === t ? 'is-today' : ''}"><a href="#/hoy/${i}">
         <span class="d">${DAY_SHORT[i]}</span>
         <span class="t">${day.title}<small>${day.focus}</small></span>
         <span class="b">${totalSets(day)} series<small>≈ ${estMinutes(day)} min</small></span>
       </a></li>`).join('')}
-      <li class="${t >= 5 ? 'is-today' : ''}"><a href="#/hoy/5"><span class="d">S·D</span><span class="t">Descanso<small>Paseo o movilidad</small></span><span class="b">—</span></a></li>
+      <li class="${t >= DAYS.length ? 'is-today' : ''}"><a href="#/hoy/${DAYS.length}"><span class="d">${DAYS.length === 6 ? 'D' : 'S·D'}</span><span class="t">Descanso<small>Paseo o movilidad</small></span><span class="b">—</span></a></li>
     </ul>
 
     <h2 class="section-h">Series por semana</h2>
@@ -490,9 +490,10 @@ function paint(html, cls) {
 // ---------- rutas ----------
 function route() {
   const parts = location.hash.replace(/^#\/?/, '').split('/');
-  const tab = parts[0] === 'plan' ? 'plan' : 'hoy';
+  const tab = parts[0] === 'plan' || parts[0] === 'comida' ? parts[0] : 'hoy';
   document.querySelectorAll('.tab').forEach((a) => a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false'));
   if (parts[0] === 'plan') return renderPlan();
+  if (parts[0] === 'comida') return renderFood();
   if (parts[0] === 'ej') return renderExercise(clampDay(parts[1]), Math.max(0, parseInt(parts[2], 10) || 0));
   const d = parts[1] != null && parts[1] !== '' ? clampDay(parts[1]) : selDay;
   renderToday(d);

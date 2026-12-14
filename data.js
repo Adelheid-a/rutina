@@ -1124,72 +1124,80 @@ const EXERCISES = {
   },
 };
 
-// Plan de 5 días con prioridad en torso (2026-10-27): cada músculo de arriba 2 veces por semana,
-// pierna un día corto para mantener.
+// Batman split de 6 días (2026-12-14): pecho+espalda y hombro+brazos dos veces, pierna una vez
+// y un sábado corto de hombro lateral, espalda ancha y pecho superior. 4 series en el primer
+// ejercicio de cada músculo; 3 en los demás.
+const STRETCH = 'Última serie: cuando ya no salga completa, sigue con medias repeticiones en la parte de abajo (la del estiramiento) hasta el fallo.';
 const DAYS = [
   {
     title: 'Pecho + espalda', focus: 'Pesado · pecho superior · dorsal',
     items: [
-      { ex: 'press_inclinado_barra', sets: 3, reps: [6, 8], rest: '2–3 min', restSec: 150 },
-      { ex: 'remo_ancho', sets: 3, reps: [8, 12], rest: '2 min', restSec: 120, isNew: true },
+      { ex: 'press_inclinado_barra', sets: 4, reps: [6, 8], rest: '2–3 min', restSec: 150 },
+      { ex: 'remo_ancho', sets: 4, reps: [8, 12], rest: '2 min', restSec: 120 },
       { ex: 'press_plano', sets: 3, reps: [8, 10], rest: '2 min', restSec: 120 },
       { ex: 'jalon', sets: 3, reps: [8, 12], rest: '2 min', restSec: 120 },
-      { ex: 'cruce_alto', sets: 3, reps: [12, 15], rest: '60–90 s', restSec: 75, isNew: true },
+      { ex: 'cruce_alto', sets: 3, reps: [12, 15], rest: '60–90 s', restSec: 75 },
       { ex: 'pullover_polea', sets: 2, reps: [12, 15], rest: '60–90 s', restSec: 75 },
-      { ex: 'elev_laterales', sets: 3, reps: [12, 20], rest: '60 s', restSec: 60, drop: true },
     ],
     cardio: { ex: 'eliptica', text: '20 min moderados al terminar', short: 'Elíptica 20' },
   },
   {
     title: 'Hombros + brazos', focus: 'Deltoides · bíceps · tríceps',
     items: [
-      { ex: 'press_hombro', sets: 3, reps: [6, 10], rest: '2–3 min', restSec: 150 },
-      { ex: 'lat_polea', sets: 3, reps: [12, 15], perSide: true, rest: '60 s', restSec: 60, drop: true },
-      { ex: 'pajaro_polea', sets: 3, reps: [15, 20], perSide: true, rest: '60 s', restSec: 60 },
-      { ex: 'curl_z', sets: 3, reps: [8, 12], rest: '90 s', restSec: 90, drop: true, isNew: true, cue: 'El peso que anotas es solo de los discos, sin la barra.' },
+      { ex: 'press_hombro', sets: 4, reps: [6, 10], rest: '2–3 min', restSec: 150 },
+      { ex: 'lat_polea', sets: 4, reps: [12, 15], perSide: true, rest: '60 s', restSec: 60, drop: true },
+      { ex: 'curl_inclinado', sets: 4, reps: [8, 12], rest: '90 s', restSec: 90, cue: 'Brazos colgando detrás del cuerpo: baja en 2–3 s hasta estirar el bíceps por completo. ' + STRETCH },
       { ex: 'ext_triceps', sets: 3, reps: [10, 15], rest: '60–90 s', restSec: 75 },
-      { ex: 'curl_inclinado', sets: 3, reps: [10, 12], rest: '90 s', restSec: 90 },
+      { ex: 'curl_z', sets: 3, reps: [8, 12], rest: '90 s', restSec: 90, drop: true, cue: 'El peso que anotas es solo de los discos, sin la barra. Antes de subir peso, busca 8 limpias en las 3 series, bajando en 2–3 s.' },
       { ex: 'triceps_barra', sets: 3, reps: [10, 12], rest: '90 s', restSec: 90, cue: 'Hoy el tríceps llega cansado: empieza con un poco menos de peso que el viernes.' },
-      { ex: 'curl_cuerda', sets: 2, reps: [10, 15], rest: '60 s', restSec: 60, drop: true },
     ],
     cardio: { ex: 'eliptica', text: '20 min moderados al terminar', short: 'Elíptica 20' },
   },
   {
     title: 'Pierna + abdomen', focus: 'Pierna sin crecer de más · glúteo · core',
     items: [
-      { ex: 'prensa', sets: 3, reps: [8, 12], rest: '2 min', restSec: 120 },
-      { ex: 'hip_thrust', sets: 3, reps: [10, 12], rest: '90 s', restSec: 90, isNew: true },
+      { ex: 'prensa', sets: 4, reps: [8, 12], rest: '2 min', restSec: 120 },
+      { ex: 'hip_thrust', sets: 3, reps: [10, 12], rest: '90 s', restSec: 90 },
       { ex: 'curl_femoral', sets: 3, reps: [10, 15], rest: '90 s', restSec: 90 },
-      { ex: 'talones', sets: 2, reps: [12, 20], rest: '60 s', restSec: 60 },
+      { ex: 'talones', sets: 3, reps: [12, 20], rest: '60 s', restSec: 60 },
       { ex: 'crunch_polea', sets: 3, reps: [8, 12], rest: '60 s', restSec: 60 },
       { ex: 'elev_piernas', sets: 3, reps: [10, 15], rest: '60 s', restSec: 60 },
-      { ex: 'plancha', sets: 2, reps: [40, 60], unit: 's', rest: '60 s', restSec: 60 },
     ],
     cardio: { ex: 'bici', text: 'Opcional: 10–15 min suaves', short: 'Bici opcional' },
   },
   {
     title: 'Pecho + espalda', focus: 'Volumen · pecho · espalda en V',
     items: [
-      { ex: 'press_inclinado', sets: 3, reps: [8, 12], rest: '2 min', restSec: 120, cue: 'Usa un peso controlable, sin rebotes.' },
-      { ex: 'jalon_cerrado', sets: 3, reps: [8, 12], rest: '2 min', restSec: 120 },
+      { ex: 'press_inclinado', sets: 4, reps: [8, 12], rest: '2 min', restSec: 120, cue: 'Usa un peso controlable, sin rebotes.' },
+      { ex: 'jalon_cerrado', sets: 4, reps: [8, 12], rest: '2 min', restSec: 120 },
       { ex: 'remo_sentado', sets: 3, reps: [10, 12], rest: '90 s', restSec: 90 },
-      { ex: 'apertura_inclinada', sets: 3, reps: [10, 15], rest: '60–90 s', restSec: 75, isNew: true },
+      { ex: 'apertura_inclinada', sets: 3, reps: [10, 15], rest: '60–90 s', restSec: 75, cue: 'Baja en arco hasta sentir el pecho estirado y aguanta 1 s abajo antes de subir. ' + STRETCH },
       { ex: 'remo_polea_una', sets: 3, reps: [10, 12], perSide: true, rest: '90 s', restSec: 90 },
       { ex: 'face_pull', sets: 3, reps: [15, 20], rest: '60 s', restSec: 60 },
-      { ex: 'elev_laterales', sets: 3, reps: [12, 20], rest: '60 s', restSec: 60, drop: true },
     ],
     cardio: { ex: 'eliptica', text: '20 min moderados al terminar', short: 'Elíptica 20' },
   },
   {
     title: 'Brazos + hombro', focus: 'Bíceps · tríceps · deltoide lateral · abdomen',
     items: [
-      { ex: 'elev_laterales', sets: 3, reps: [12, 20], rest: '60 s', restSec: 60, drop: true, cue: 'Controla la bajada y evita balancearte.' },
-      { ex: 'curl_predicador', sets: 3, reps: [8, 12], rest: '90 s', restSec: 90, isNew: true },
+      { ex: 'elev_laterales', sets: 4, reps: [12, 20], rest: '60 s', restSec: 60, drop: true, cue: 'Controla la bajada y evita balancearte.' },
+      { ex: 'curl_predicador', sets: 4, reps: [8, 12], rest: '90 s', restSec: 90, cue: 'Baja hasta casi estirar el brazo, sin soltar la tensión abajo. ' + STRETCH },
       { ex: 'ext_triceps', sets: 3, reps: [10, 15], rest: '60–90 s', restSec: 75 },
       { ex: 'curl_polea', sets: 3, reps: [10, 15], rest: 'Sin descanso', restSec: 0, pair: true, drop: true },
-      { ex: 'triceps_barra', sets: 3, reps: [10, 15], rest: '90 s', restSec: 90, isNew: true },
+      { ex: 'triceps_barra', sets: 3, reps: [10, 15], rest: '90 s', restSec: 90 },
       { ex: 'crunch_polea', sets: 3, reps: [8, 12], rest: '60 s', restSec: 60 },
       { ex: 'elev_piernas', sets: 3, reps: [10, 15], rest: '60 s', restSec: 60 },
+    ],
+    cardio: { ex: 'eliptica', text: '20 min moderados al terminar', short: 'Elíptica 20' },
+  },
+  {
+    title: 'Forma en V', focus: 'Hombro lateral · espalda ancha · pecho superior',
+    items: [
+      { ex: 'elev_laterales', sets: 4, reps: [12, 20], rest: '60 s', restSec: 60, drop: true, isNew: true, cue: 'El músculo que más ensancha: controla la bajada y sube solo hasta la altura del hombro.' },
+      { ex: 'lat_polea', sets: 3, reps: [12, 15], perSide: true, rest: '60 s', restSec: 60, isNew: true },
+      { ex: 'pajaro_polea', sets: 3, reps: [15, 20], perSide: true, rest: '60 s', restSec: 60, isNew: true },
+      { ex: 'jalon', sets: 3, reps: [10, 12], rest: '90 s', restSec: 90, isNew: true, cue: 'Agarre ancho y un poco más ligero que el lunes: lleva los codos hacia las costillas.' },
+      { ex: 'press_inclinado', sets: 3, reps: [10, 12], rest: '90 s', restSec: 90, isNew: true, cue: 'Más ligero que el jueves: baja en 2–3 s y siente el pecho de arriba.' },
     ],
     cardio: { ex: 'eliptica', text: '20 min moderados al terminar', short: 'Elíptica 20' },
   },
