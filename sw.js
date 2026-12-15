@@ -1,8 +1,9 @@
 // Guarda todos los archivos la primera vez para que la app abra sin internet.
-const CACHE = 'rutina-v20';
+const CACHE = 'rutina-v21';
 const FILES = [
   './', 'index.html', 'styles.css', 'app.js', 'data.js', 'illus.js', 'sync.js', 'comida.js', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
+  'assets/fonts/big-shoulders-display-latin.woff2', 'assets/fonts/big-shoulders-display-latin-ext.woff2',
 ];
 
 self.addEventListener('install', (e) => {
