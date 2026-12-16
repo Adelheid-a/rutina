@@ -855,6 +855,81 @@ const EXERCISES = {
     },
   },
 
+  bulgara: {
+    kind: 'c', g: ['pierna'], short: 'Búlgara',
+    name: 'Sentadilla búlgara con mancuernas', alt: 'pie de atrás sobre un banco', muscle: 'Glúteo · cuádriceps',
+    cue: 'Torso un poco inclinado al frente; baja recto y empuja con el talón de adelante.',
+    how: {
+      setup: [
+        'Banco plano detrás de ti. Una mancuerna en cada mano, brazos a los costados.',
+        'Apoya el empeine de un pie sobre el banco y da un paso largo al frente con el otro.',
+        'Con el pie de adelante lejos del banco, la rodilla casi no pasa la punta y el tobillo se dobla menos.',
+      ],
+      move: [
+        'Baja recto, doblando la rodilla de adelante, hasta que la rodilla de atrás quede cerca del suelo.',
+        'Inclina un poco el torso al frente para cargar más el glúteo.',
+        'Sube empujando con el talón y la media planta del pie de adelante.',
+        'Haz todas las repeticiones de un lado y luego cambia.',
+      ],
+      tempo: '2 s bajando · subida firme',
+      feel: 'Glúteo y frente del muslo de la pierna de adelante; la de atrás solo te equilibra. Si te molesta el tobillo, baja menos o empieza sin mancuernas.',
+      errors: [
+        ['Empujar con la pierna de atrás', 'La de atrás descansa; el trabajo es de la de adelante.'],
+        ['Rodilla de adelante hacia adentro', 'En la línea de la punta del pie.'],
+        ['Pie de adelante muy cerca del banco', 'Aléjalo hasta que al bajar todo el pie siga apoyado.'],
+      ],
+    },
+  },
+  patada_polea: {
+    g: ['pierna'], short: 'Patada en polea',
+    name: 'Patada de glúteo en polea', alt: 'tobillera en polea baja', muscle: 'Glúteo',
+    cue: 'Patea hacia atrás con el glúteo, sin arquear la espalda.',
+    how: {
+      setup: [
+        'Polea en la posición más baja, con tobillera arriba del tobillo, no sobre el hueso.',
+        'De frente a la polea, un paso atrás, sosteniéndote de la torre.',
+        'Inclina el torso al frente con la espalda recta; la rodilla de apoyo un poco doblada.',
+      ],
+      move: [
+        'Lleva la pierna hacia atrás y un poco hacia afuera, con la rodilla un poco doblada.',
+        'Para cuando la pierna quede en línea con el torso y aprieta el glúteo un segundo.',
+        'Regresa despacio hasta que el pie quede junto al de apoyo.',
+        'Haz todas las repeticiones de un lado y luego cambia.',
+      ],
+      tempo: '1 s pateando · 1 s pausa · 2 s regresando',
+      feel: 'Glúteo de la pierna que patea. Si lo sientes en la espalda baja, sube menos.',
+      errors: [
+        ['Arquear la espalda para subir más', 'Para cuando la pierna quede en línea con el torso.'],
+        ['Girar la cadera', 'Cadera viendo al suelo; el pie no se voltea hacia afuera.'],
+        ['Columpiar la pierna', 'Movimiento controlado y pausa arriba.'],
+      ],
+    },
+  },
+  abduccion_polea: {
+    g: ['pierna'], short: 'Abducción en polea',
+    name: 'Abducción de cadera en polea', alt: 'de pie, tobillera en polea baja; o con liga', muscle: 'Glúteo medio (lado de la cadera)',
+    cue: 'Abre la pierna hacia el lado sin inclinar el torso.',
+    how: {
+      setup: [
+        'Polea en la posición más baja, con tobillera arriba del tobillo, no sobre el hueso.',
+        'Párate de lado a la polea con la tobillera en la pierna más lejana; el cable cruza frente a tu pierna de apoyo.',
+        'Sostente de la torre con la mano más cercana y pon la otra en la cintura.',
+      ],
+      move: [
+        'Abre la pierna hacia el lado, casi recta, con la punta viendo al frente.',
+        'Sube hasta donde la cadera no se incline; normalmente es poco recorrido.',
+        'Pausa un segundo y regresa despacio hasta cruzar un poco frente a la otra pierna.',
+        'Termina todas las repeticiones y cambia de lado.',
+      ],
+      tempo: '1 s abriendo · 1 s pausa · 2 s regresando',
+      feel: 'Lado de la cadera, arriba del bolsillo del pantalón.',
+      errors: [
+        ['Inclinar el torso hacia el otro lado', 'Torso derecho; sube menos.'],
+        ['Girar la punta hacia arriba', 'Punta al frente; si gira, trabaja el frente del muslo.'],
+        ['Usar mucho peso', 'Funciona con poco peso y control.'],
+      ],
+    },
+  },
   // ---- pierna
   prensa: {
     kind: 'c', g: ['pierna'],
@@ -1154,14 +1229,15 @@ const DAYS = [
     cardio: { ex: 'eliptica', text: '20 min moderados al terminar', short: 'Elíptica 20' },
   },
   {
-    title: 'Pierna + abdomen', focus: 'Pierna sin crecer de más · glúteo · core',
+    title: 'Pierna · glúteo', focus: 'Hip thrust · femoral · abdomen',
     items: [
-      { ex: 'prensa', sets: 4, reps: [8, 12], rest: '2 min', restSec: 120 },
-      { ex: 'hip_thrust', sets: 3, reps: [10, 12], rest: '90 s', restSec: 90 },
-      { ex: 'curl_femoral', sets: 3, reps: [10, 15], rest: '90 s', restSec: 90 },
-      { ex: 'talones', sets: 3, reps: [12, 20], rest: '60 s', restSec: 60 },
+      { ex: 'hip_thrust', sets: 4, reps: [6, 8], rest: '2–3 min', restSec: 150 },
+      { ex: 'bulgara', sets: 3, reps: [8, 10], perSide: true, rest: '90 s', restSec: 90 },
+      { ex: 'curl_femoral', sets: 3, reps: [10, 12], rest: '90 s', restSec: 90 },
+      { ex: 'patada_polea', sets: 3, reps: [12, 15], perSide: true, rest: 'Sin descanso', restSec: 0, pair: true, cue: 'Deja la tobillera puesta: termina la patada y pasa directo a la abducción con la misma pierna.' },
+      { ex: 'abduccion_polea', sets: 3, reps: [12, 15], perSide: true, rest: '60 s', restSec: 60 },
       { ex: 'crunch_polea', sets: 3, reps: [8, 12], rest: '60 s', restSec: 60 },
-      { ex: 'elev_piernas', sets: 3, reps: [10, 15], rest: '60 s', restSec: 60 },
+      { ex: 'elev_piernas', sets: 3, reps: [8, 12], rest: '60 s', restSec: 60 },
     ],
     cardio: { ex: 'bici', text: 'Opcional: 10–15 min suaves', short: 'Bici opcional' },
   },

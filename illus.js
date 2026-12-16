@@ -159,7 +159,7 @@ function side(p) {
   return { svg: out.join(''), J };
 }
 
-// figura de frente (simétrica salvo armR)
+// figura de frente (simétrica salvo armR y legR)
 function front(p) {
   const cx = p.cx || 200, shY = p.shY, hipY = p.hipY;
   const mirrorA = (a) => 180 - a;
@@ -170,7 +170,7 @@ function front(p) {
   const armR = limb(shR, p.armR || (p.arm.to ? { to: [2 * cx - p.arm.to[0], p.arm.to[1]], bend: -(p.arm.bend || 1) } : { a: mirrorA(p.arm.a), b: mirrorA(p.arm.b) }), p.uaLen || LEN.ua, LEN.fa);
   const thLen = p.thLen || LEN.th;
   const legL = limb(hipL, p.leg, thLen, LEN.sh);
-  const legR = limb(hipR, { a: mirrorA(p.leg.a), b: mirrorA(p.leg.b) }, thLen, LEN.sh);
+  const legR = limb(hipR, p.legR || { a: mirrorA(p.leg.a), b: mirrorA(p.leg.b) }, thLen, LEN.sh);
   const head = [cx, shY - 24 + (p.headDy || 0)];
   const J = { cx, shY, hipY, armL, armR, legL, legR, head };
   if (p.back) out.push(p.back(J));
@@ -738,6 +738,49 @@ const POSES = {
       mid: () => beam(crank, pedal, 5, TONE.metal) + ball(crank, 7, TONE.metal),
     });
     return svg + (ph ? mark([206, 172]) : '');
+  },
+
+  bulgara(ph, v) {
+    // pie de atrás sobre el banco, mancuernas a los costados; inicio abajo, final arriba
+    const hip = v([182, 206], [204, 176]);
+    const t = v(-78, -84);
+    const { svg, J } = side({
+      hip, torso: t, headA: t,
+      arm: { a: 94, b: 91 }, farArm: { a: 94, b: 91 },
+      leg: { to: [236, 262], bend: -1, ft: 0 },
+      farLeg: { to: [132, 218], bend: 1, ft: 168 },
+      back: () => flatBench(78, 156, 230),
+      item: (h) => dbSide(h, 0), farItem: (h) => dbSide(h, 0, true),
+    });
+    return svg + (ph ? moveLine([270, 214], [270, 170]) + mark(add(J.hip, at([0, 0], t - 90, 13))) : '');
+  },
+
+  patada_polea(ph, v) {
+    // de frente a la torre, torso inclinado; la pierna cercana patea hacia atrás con tobillera
+    const hip = [196, 168], t = -56;
+    const leg = v({ a: 98, b: 102, ft: 0 }, { a: 136, b: 128, ft: 40 });
+    const { svg, J } = side({
+      hip, torso: t, headA: -44,
+      arm: { to: [282, 110], bend: 1 },
+      leg, farLeg: { a: 86, b: 94 }, farShift: [-3, -3],
+      back: () => tower(300, 34, 1),
+    });
+    const ank = J.leg[2];
+    return pulley([288, 252]) + cable(ank, [284, 250]) + svg + ball(ank, 5, TONE.pad) + grip([282, 110]) +
+      (ph ? moveArc(J.hip, 96, 104, 140) + mark(add(J.hip, at([0, 0], t - 90, 14))) : '');
+  },
+
+  abduccion_polea(ph, v) {
+    // de frente; la polea baja está del lado izquierdo y la pierna derecha abre hacia afuera
+    const { svg, J } = front({
+      cx: 184, shY: 100, hipY: 164,
+      arm: { to: [104, 142], bend: 1 }, armR: { to: [212, 190], bend: -1 },
+      leg: { a: 92, b: 90 }, legR: v({ a: 96, b: 94 }, { a: 64, b: 64 }),
+      back: () => tower(76, 34, -1),
+    });
+    const ank = J.legR[2];
+    return pulley([90, 252]) + svg + cable([94, 250], ank) + ball(ank, 5, TONE.pad) + grip([104, 142]) +
+      (ph ? moveArc(J.legR[0], 92, 96, 66) + mark([J.legR[0][0] + 12, J.legR[0][1] - 10]) : '');
   },
 };
 
